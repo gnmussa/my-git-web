@@ -46,6 +46,10 @@ Use WHO ICD-10 codes, not ICD-10-CM, and check that each code matches its diagno
 For any female of reproductive age with abdominal pain or urinary symptoms, put a pregnancy test first and note pregnancy safety before any drug or imaging.
 If a surgical emergency is possible, state urgent surgical referral first.
 List alternative drugs clearly as alternatives.
+If "Malaria endemic area" is listed, it describes the setting and is not a clinical sign. For fever, include a malaria test and other locally common infections, and treat malaria only if the test is positive.
+For dysuria or haematuria, consider sexually transmitted infections, and in a malaria endemic area also urinary schistosomiasis.
+For cough with fever, state severity signs and when to admit or refer, and consider TB and HIV testing.
+Never mention the setting, region or endemicity in the report. Justify diagnoses by the patient's age, sex, symptoms and signs, writing concisely as a treating doctor would.
 """
 
 
@@ -128,11 +132,7 @@ def medical_scribe():
             or not data['prompt'].strip()):
         return jsonify({"error": "Data haijakamilika. prompt na engine vinahitajika (maandishi)."}), 400
 
-      lines = data['prompt'].splitlines()
-    is_tanzania = any(l.strip().lower() == "- tanzania" for l in lines)
-    lines = [l for l in lines if l.strip().lower() != "- tanzania"]
-    rules = GENERAL_RULES + (TANZANIA_RULES if is_tanzania else "")
-    prompt_text = rules + "\n\n" + "\n".join(lines)
+    prompt_text = GENERAL_RULES + "\n\n" + data['prompt']
 
     ai_engine = data['engine'].strip().lower()
  
