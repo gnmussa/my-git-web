@@ -48,10 +48,6 @@ If a surgical emergency is possible, state urgent surgical referral first.
 List alternative drugs clearly as alternatives.
 """
 
-TANZANIA_RULES = """
-Do not mention Tanzania. 
-but always consider malaria (mRDT or blood slide) if a patient complain of fever when Tanzania is listed.
-"""
 
 
 
