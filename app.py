@@ -114,7 +114,7 @@ def medical_scribe():
 
 
     
-    
+   
     lines = data['prompt'].splitlines()
     is_tanzania = any(l.strip().lower() == "- tanzania" for l in lines)
     lines = [l for l in lines if l.strip().lower() != "- tanzania"]
