@@ -112,7 +112,16 @@ def medical_scribe():
             or not data['prompt'].strip()):
         return jsonify({"error": "Data haijakamilika. prompt na engine vinahitajika (maandishi)."}), 400
 
-    prompt_text = data['prompt']
+
+    
+    
+    lines = data['prompt'].splitlines()
+    is_tanzania = any(l.strip().lower() == "- tanzania" for l in lines)
+    lines = [l for l in lines if l.strip().lower() != "- tanzania"]
+    rules = GENERAL_RULES + (TANZANIA_RULES if is_tanzania else "")
+    prompt_text = rules + "\n\n" + "\n".join(lines)
+
+    
     ai_engine = data['engine'].strip().lower()
  
     if ai_engine == 'gemini':
