@@ -49,8 +49,8 @@ List alternative drugs clearly as alternatives.
 """
 
 TANZANIA_RULES = """
-If Patient is in Tanzania. 
-always consider malaria (mRDT or blood slide) if a patient complain of fever, and do not mention Tanzania in your notes.
+Do not mention Tanzania. 
+but always consider malaria (mRDT or blood slide) if a patient complain of fever when Tanzania is listed.
 """
 
 
