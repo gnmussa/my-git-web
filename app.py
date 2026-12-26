@@ -52,6 +52,9 @@ TANZANIA_RULES = """
 Patients are in Tanzania. Follow the Tanzania Standard Treatment Guidelines.
 For fever, always consider malaria (mRDT or blood slide) and other locally common infections.
 For dysuria or haematuria, consider sexually transmitted infections and urinary schistosomiasis.
+Use this location silently to guide differentials, investigations and treatment. NEVER mention Tanzania, the region, the geographical context or endemicity anywhere in the report.
+Justify each diagnosis only by the patient's age, sex, symptoms and signs, as a treating doctor would write it.
+Write concisely and directly. Avoid stock phrases such as "Geographical context indicates" or "given regional context".
 """
 
 
