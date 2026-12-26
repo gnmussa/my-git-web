@@ -49,9 +49,8 @@ List alternative drugs clearly as alternatives.
 """
 
 TANZANIA_RULES = """
-Id Patient is in Tanzania. 
-For fever, always consider malaria (mRDT or blood slide) and other locally common infections.
-You need not to mension geographical location like"the patient is in tanzania" just use the location as reason to consider malaria for fevirish patients.
+If Patient is in Tanzania. 
+always consider malaria (mRDT or blood slide) if a patient complain of fever, and do not say "The location of encounter is Tanzania".
 """
 
 
