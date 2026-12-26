@@ -27,11 +27,11 @@ APP_TOKEN = os.environ.get("APP_TOKEN", "")
 # Majina ya models (kila engine ina main kisha fallback). Hakikisha yapo kwenye docs za Google na Groq.
 GEMINI_MODELS = [
     ("gemini-3.8-flash", "gemini-main"),
-    ("gemini-3.7-flash", "gemini-fallback"),
+    ("gemini-3.5-flash-lite", "gemini-fallback"),
 ]
 GROQ_MODELS = [
     ("openai/gpt-oss-20b", "groq-main"),
-    ("groq/compound", "groq-fallback"),
+    ("openai/gpt-oss-120b", "groq-fallback"),
 ]
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
