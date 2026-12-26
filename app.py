@@ -44,13 +44,21 @@ def ask_gemini(prompt_text):
     payload = {"contents": [{"parts": [{"text": prompt_text}]}]}
 
     for model_name, label in GEMINI_MODELS:
+
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
         try:
             response = requests.post(url, json=payload, headers=headers, timeout=TIMEOUT)
             data = response.json()
             if "error" in data:
-                raise Exception(data["error"].get("message", "Hitilafu isiyojulikana"))
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
+                raise Exception(f"{response.status_code}: {data['error'].get('message', 'Hitilafu isiyojulikana')}")
+            candidate = data["candidates"][0]
+            reason = candidate.get("finishReason")
+            if reason != "STOP":
+                raise Exception(f"Jibu halikukamilika, finishReason={reason}")
+            parts = candidate["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+            if not text.strip():
+                raise Exception("Jibu tupu")
             return text, label
         except Exception as e:
             # Kosa linaonekana kwenye Render > Logs
