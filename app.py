@@ -38,6 +38,27 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 TIMEOUT = 20
 
 
+
+
+
+GENERAL_RULES = """
+Use WHO ICD-10 codes, not ICD-10-CM, and check that each code matches its diagnosis.
+For any female of reproductive age with abdominal pain or urinary symptoms, put a pregnancy test first and note pregnancy safety before any drug or imaging.
+If a surgical emergency is possible, state urgent surgical referral first.
+List alternative drugs clearly as alternatives.
+"""
+
+TANZANIA_RULES = """
+Patients are in Tanzania. Follow the Tanzania Standard Treatment Guidelines.
+For fever, always consider malaria (mRDT or blood slide) and other locally common infections.
+For dysuria or haematuria, consider sexually transmitted infections and urinary schistosomiasis.
+"""
+
+
+
+
+
+
 def ask_gemini(prompt_text):
     """Jaribu kila model ya Gemini kwa mpangilio. Rudisha (text, label) au (None, None)."""
     headers = {"Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY}
