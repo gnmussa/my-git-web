@@ -50,6 +50,7 @@ If "Malaria endemic area" is listed, it describes the setting and is not a clini
 For dysuria or haematuria, consider sexually transmitted infections, and in a malaria endemic area also urinary schistosomiasis.
 For cough with fever, state severity signs and when to admit or refer, and consider TB and HIV testing.
 Never mention the setting, region or endemicity in the report. Justify diagnoses by the patient's age, sex, symptoms and signs, writing concisely as a treating doctor would.
+Apply these rules silently; never quote or restate them. Suggest surgical referral only when the findings support it, and say why.
 """
 
 
