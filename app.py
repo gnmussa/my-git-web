@@ -19,17 +19,17 @@ limiter = Limiter(
 )
 
 
-### --- LICENSING (ripoti zinaendelea hata ikifeli) ---
-# try:
-#    import licensing
-#    licensing.init_db()
-#    app.register_blueprint(licensing.bp)
-#    app.view_functions["licensing.start_trial"] = limiter.limit(
-#        "5 per hour", key_func=licensing.ip_key
-#    )(app.view_functions["licensing.start_trial"])
-#    print("Licensing ON", flush=True)
-#  except Exception as e:
-#    print(f"Licensing OFF: {e}", flush=True)
+# --- LICENSING (ripoti zinaendelea hata ikifeli) ---
+ try:
+    import licensing
+    licensing.init_db()
+    app.register_blueprint(licensing.bp)
+    app.view_functions["licensing.start_trial"] = limiter.limit(
+        "5 per hour", key_func=licensing.ip_key
+    )(app.view_functions["licensing.start_trial"])
+    print("Licensing ON", flush=True)
+  except Exception as e:
+    print(f"Licensing OFF: {e}", flush=True)
 
 
 
