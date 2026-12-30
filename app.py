@@ -30,12 +30,6 @@ try:
 except Exception as e:
     print(f"Licensing OFF: {e}", flush=True)
 
-@app.route('/health')
-@limiter.exempt
-def health():
-    return jsonify({"ok": True})
-
-
 
 # Funguo zinatoka Render Dashboard > Environment
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
