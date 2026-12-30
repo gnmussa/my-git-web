@@ -128,6 +128,17 @@ def ask_groq(prompt_text):
     return None, None
 
 
+try:
+    import licensing
+    licensing.init_db()
+    app.register_blueprint(licensing.bp)
+    app.view_functions["licensing.start_trial"] = limiter.limit(
+        "5 per hour", key_func=licensing.ip_key
+    )(app.view_functions["licensing.start_trial"])
+    print("Licensing ON", flush=True)
+except Exception as e:
+    print(f"Licensing OFF: {e}", flush=True)
+
 @app.route('/health')
 @limiter.exempt
 def health():
